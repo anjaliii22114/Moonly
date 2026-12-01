@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moonly – Sleep Better, Live Calmer</title>
+<meta name="description" content="Moonly is an independent blog about sleep, evening routines and calm living. Practical, research-informed guides for better nights.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F1;--surface:#fff;--ink:#1B2036;--muted:#566079;--line:#DCDDE4;--night:#161A33;--moon:#EDEFF7;--gold:#B8862B;--gold-soft:#F1E3BF;
+--serif:'Newsreader',Georgia,serif;--sans:'Figtree',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10132A;--surface:#181C38;--ink:#ECEEF8;--muted:#A3AAC4;--line:#2B3050;--gold:#E8C77A;--gold-soft:#2B2A3F}}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.7 var(--sans)}
+a{color:inherit}a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}.read{max-width:720px;margin:0 auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 1.5rem/1 var(--serif)}
+.logo svg{width:30px;height:30px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:.95rem;font-weight:500}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+@media(max-width:760px){nav ul{gap:14px;font-size:.88rem}nav li.opt{display:none}}
+/* image slots: real photo on top, gradient + moon fallback behind */
+.ph{margin:0;position:relative;overflow:hidden;border-radius:14px;background:linear-gradient(160deg,#2A3066,#161A33 70%);aspect-ratio:16/9}
+.ph::before{content:"";position:absolute;width:34%;aspect-ratio:1;border-radius:50%;right:12%;top:16%;background:radial-gradient(circle at 35% 35%,#FBF7EA,#D9D0AE)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 14px;font-size:.8rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+/* hero */
+.hero{background:var(--night);color:var(--moon)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:72px}
+.hero h1{font:400 clamp(2.3rem,5.5vw,4rem)/1.05 var(--serif);margin:0 0 18px}
+.hero p{font-size:1.15rem;color:#C5CAE0;max-width:46ch;margin:0 0 26px}
+.btn{display:inline-block;background:var(--gold-soft);color:#1B2036;font-weight:600;text-decoration:none;padding:13px 24px;border-radius:999px;margin-right:8px}
+.btn.alt{background:transparent;color:var(--moon);border:1px solid #4A5075}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr;padding-top:40px;padding-bottom:48px}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--surface);border-bottom:1px solid var(--line)}
+.stats div{padding:22px 20px;border-right:1px solid var(--line)}.stats div:last-child{border:0}
+.stats b{display:block;font:600 1.9rem/1.1 var(--serif);color:var(--gold)}
+.stats span{font-size:.92rem;color:var(--muted)}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+section{padding:60px 0}
+h2{font:600 clamp(1.7rem,3.6vw,2.3rem)/1.2 var(--serif);margin:0 0 14px}
+h3{font:600 1.4rem/1.3 var(--serif);margin:38px 0 8px}
+.lead{color:var(--muted);font-size:1.1rem;max-width:64ch;margin:0}
+/* topic cards with images */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card .ph{border-radius:0;aspect-ratio:3/2}
+.card div{padding:18px 20px 22px}.card h3{margin:0 0 6px;font-size:1.2rem}
+.card p{margin:0 0 10px;color:var(--muted);font-size:.96rem}
+.card a{font-weight:600;color:var(--gold);text-decoration:none}
+/* article */
+.article{background:var(--surface);border-block:1px solid var(--line)}
+.article h1{font:400 clamp(2rem,5vw,3.1rem)/1.1 var(--serif);margin:0 0 12px}
+.meta{color:var(--muted);font-size:.92rem;margin-bottom:24px}
+.article p,.article li{font-family:var(--serif);font-size:1.18rem;line-height:1.75}
+.article p{margin:0 0 18px}.article ul,.article ol{padding-left:1.3em;margin:0 0 18px}.article li{margin-bottom:8px}
+.article .ph{margin:26px 0}
+.toc{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:0 0 30px;background:var(--bg)}
+.toc ol{margin:10px 0 0;columns:2;font-family:var(--sans)}.toc li{font:400 .96rem/1.5 var(--sans)}
+@media(max-width:600px){.toc ol{columns:1}}
+.note{border-left:4px solid var(--gold);background:var(--gold-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:24px 0}
+.note p{font:400 .98rem/1.6 var(--sans)!important;margin:0!important;color:#1B2036}
+:root[data-theme="dark"] .note p{color:#ECEEF8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .note p{color:#ECEEF8}}
+.tablebox{overflow-x:auto;margin:0 0 22px}
+table{border-collapse:collapse;width:100%;min-width:480px;font:400 .97rem/1.5 var(--sans)}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}th{background:var(--bg)}
+.timeline{list-style:none;padding:0!important;border-left:2px solid var(--gold);margin-left:8px!important}
+.timeline li{padding-left:22px;position:relative}
+.timeline li::before{content:"";position:absolute;left:-7px;top:.7em;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.timeline b{font-family:var(--sans);font-size:.95rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 22px}
+.two div{border:1px solid var(--line);border-radius:12px;padding:16px 20px;background:var(--bg)}
+.two h4{margin:0 0 8px;font:600 1.1rem var(--serif)}.two ul{margin:0;padding-left:1.1em}.two li{font:400 .98rem/1.55 var(--sans);margin-bottom:5px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+/* faq, legal */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--gold);font-size:1.4rem;line-height:1}details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:10px 0 0}
+.sources li{margin-bottom:6px}.sources a{color:var(--gold)}
+.disclaimer{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px}
+.disclaimer h2{font-size:1.5rem}.disclaimer p{color:var(--muted);margin:0 0 12px;font-size:.98rem}
+footer{background:var(--night);color:#C5CAE0;padding:48px 0 30px;font-size:.95rem}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer h4{margin:0 0 10px;color:#fff;font:600 1.05rem var(--serif)}footer ul{list-style:none;margin:0;padding:0}footer li{margin-bottom:8px}
+footer a{color:#C5CAE0;text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
+footer .small{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-top:18px;font-size:.85rem;color:#98A0BE}
+@media(max-width:720px){footer .cols{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+<a class="logo" href="#top" aria-label="Moonly home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#E8C77A"/><circle cx="22" cy="12" r="12" fill="var(--bg)"/></svg>Moonly</a>
+<nav aria-label="Main"><ul>
+<li><a href="#topics">Topics</a></li><li><a href="#guide">Sleep guide</a></li><li class="opt"><a href="#faq">FAQ</a></li><li class="opt"><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
+</ul></nav></div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Calmer evenings. Better nights.</h1>
+<p>Moonly is an independent blog about sleep, wind-down routines and everyday calm. Clear, practical guides you can try tonight, with no hype and no miracle claims.</p>
+<a class="btn" href="#guide">Read the sleep guide</a><a class="btn alt" href="#topics">Browse topics</a>
+</div>
+<figure class="ph"><img src="images/hero.jpg" alt="A calm, dimly lit bedroom at night" onerror="this.remove()"></figure>
+</div></div>
+
+<div class="stats"><div class="wrap" style="display:contents">
+<div><b>7–9 hrs</b><span>commonly suggested for most adults</span></div>
+<div><b>~90 min</b><span>length of one sleep cycle</span></div>
+<div><b>16–19°C</b><span>a cool room many people prefer</span></div>
+<div><b>~20 min</b><span>then get up if you can’t sleep</span></div>
+</div></div>
+
+<section id="topics"><div class="wrap">
+<h2>What we write about</h2>
+<p class="lead">Every article is written to be useful on its own: plain language, realistic steps and honest limits on what we know.</p>
+<div class="cards">
+<div class="card"><figure class="ph"><img src="images/sleep-habits.jpg" alt="Person waking up refreshed by a sunny window" onerror="this.remove()"></figure><div><h3>Sleep habits</h3><p>Schedules, daylight, caffeine and the small daily choices that shape how well you rest.</p><a href="#guide">Read the guide</a></div></div>
+<div class="card"><figure class="ph"><img src="images/evening-routine.jpg" alt="Cup of herbal tea and a book beside a lamp" onerror="this.remove()"></figure><div><h3>Evening routines</h3><p>Simple wind-down ideas that fit a busy life without adding stress.</p><a href="#wind">See a sample routine</a></div></div>
+<div class="card"><figure class="ph"><img src="images/bedroom.jpg" alt="Tidy bedroom with soft bedding and curtains" onerror="this.remove()"></figure><div><h3>Bedroom setup</h3><p>Temperature, darkness, noise and bedding, explained without a sales pitch.</p><a href="#bedroom">Set up your room</a></div></div>
+<div class="card"><figure class="ph"><img src="images/calm.jpg" alt="Person journaling quietly in the evening" onerror="this.remove()"></figure><div><h3>Stress and calm</h3><p>Breathing, journaling and screen-free habits that help the mind slow down.</p><a href="#mind">Calm a busy mind</a></div></div>
+</div></div></section>
+
+<section class="article" id="guide"><div class="wrap"><div class="read"><article>
+<h1>A Beginner’s Guide to Better Sleep</h1>
+<div class="meta">By the Moonly team · Updated December 2026 · 15 min read</div>
+<p>Most of us know sleep matters, yet few of us treat it that way. We stay up for one more episode, drink coffee late in the afternoon and scroll in bed until our eyes close on their own. This guide explains, in everyday language, how sleep works and which habits are commonly recommended to support it. You do not need to do everything at once. Pick one idea, try it for two weeks, then add another.</p>
+<div class="note"><p><strong>Please note:</strong> This article is general information and education only. It is not medical advice. If you have ongoing trouble sleeping, please speak to a qualified healthcare professional. See our <a href="#disclaimer">full disclaimer</a>.</p></div>
+<figure class="ph"><img src="images/article-main.jpg" alt="Moon rising over a quiet night sky" onerror="this.remove()"><figcaption>A regular rhythm helps your body clock settle.</figcaption></figure>
+
+<nav class="toc" aria-label="In this guide"><strong>In this guide</strong><ol>
+<li><a href="#how">How sleep works</a></li><li><a href="#how-much">How much sleep you need</a></li><li><a href="#schedule">Keep a steady schedule</a></li><li><a href="#light">Light, morning and night</a></li><li><a href="#food">Food, caffeine and alcohol</a></li><li><a href="#move">Movement and daytime habits</a></li><li><a href="#bedroom">Set up your bedroom</a></li><li><a href="#wind">Build a wind-down routine</a></li><li><a href="#mind">When your mind won’t switch off</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#help">When to seek help</a></li></ol></nav>
+
+<h3 id="how">1. How sleep works</h3>
+<p>Sleep is not a single state. During the night you move through cycles of lighter sleep, deeper sleep and REM sleep, each lasting around 90 minutes. Deeper sleep is generally linked with physical recovery, while REM sleep is associated with dreaming and memory processing. A typical night contains four to six cycles, which is why short, broken nights can leave you feeling flat even if the total hours look fine.</p>
+<div class="tablebox"><table><thead><tr><th>Stage</th><th>What it is</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Light sleep</td><td>Easy to wake from; makes up about half the night</td><td>The doorway between waking and deeper rest</td></tr>
+<tr><td>Deep sleep</td><td>Slow brain waves, body very still</td><td>Associated with physical recovery</td></tr>
+<tr><td>REM sleep</td><td>Vivid dreams, active brain</td><td>Linked to memory and emotional processing</td></tr></tbody></table></div>
+<p>Two systems guide the process. The first is your body clock, or circadian rhythm, a roughly 24-hour internal timer influenced mostly by light. The second is sleep pressure: the longer you are awake, the stronger the urge to sleep becomes. Good habits work by helping these two systems line up.</p>
+
+<h3 id="how-much">2. How much sleep do adults need?</h3>
+<p>Major health organisations commonly suggest that most adults aim for seven to nine hours a night. Needs vary, so the best test is how you feel: if you wake reasonably alert and stay that way through the day without leaning heavily on caffeine, your amount is probably about right.</p>
+<div class="tablebox"><table><thead><tr><th>Age group</th><th>Commonly suggested range</th></tr></thead><tbody>
+<tr><td>Teenagers (14–17)</td><td>8–10 hours</td></tr><tr><td>Young adults and adults (18–64)</td><td>7–9 hours</td></tr><tr><td>Older adults (65+)</td><td>7–8 hours</td></tr></tbody></table></div>
+<p>Quality matters as much as quantity. Eight broken hours are not the same as eight steady ones.</p>
+
+<h3 id="schedule">3. Keep a steady schedule</h3>
+<p>Your body clock loves routine. Going to bed and waking at similar times, including weekends, helps it predict when to feel sleepy and when to feel awake. A difference of an hour or so is usually fine. Large swings, sometimes called social jet lag, can leave you groggy on Monday mornings.</p>
+<p>Choose a wake-up time you can keep most days, then count back seven to nine hours to find your target bedtime. Shift gradually, in steps of 15 to 30 minutes, rather than all at once.</p>
+
+<h3 id="light">4. Light, morning and night</h3>
+<p>Light is the strongest signal for your body clock. Bright natural light in the morning tells your brain the day has started, which can make it easier to feel sleepy at a sensible hour that night. Try ten to thirty minutes outdoors soon after waking, even on cloudy days.</p>
+<p>In the evening, do the reverse. Dim the lights an hour or two before bed, prefer warm lamps to bright overhead lighting and reduce screen time. If you do use a phone at night, lower the brightness; but remember that exciting content can keep you alert as well.</p>
+
+<h3 id="food">5. Food, caffeine and alcohol</h3>
+<p>Caffeine can stay in the body for many hours. If you are sensitive, try moving your last cup of tea or coffee to before early afternoon. Alcohol may make you drowsy at first, but it often fragments sleep later in the night, so it is not a reliable sleep aid.</p>
+<div class="two"><div><h4>Often helpful</h4><ul><li>A light snack if you are truly hungry</li><li>Water through the day</li><li>Finishing dinner a few hours before bed</li><li>Caffeine-free evening drinks such as herbal tea</li></ul></div>
+<div><h4>Often unhelpful</h4><ul><li>Large or spicy late meals</li><li>Energy drinks in the afternoon</li><li>Alcohol close to bedtime</li><li>Lots of fluids just before bed</li></ul></div></div>
+
+<h3 id="move">6. Movement and daytime habits</h3>
+<p>Regular physical activity is widely associated with better sleep, and even a daily walk can help. Many people sleep best when vigorous exercise finishes a few hours before bed, though this varies from person to person. Daytime naps can be useful, but keep them short, around 20 to 30 minutes, and avoid napping late in the afternoon.</p>
+<figure class="ph"><img src="images/morning-walk.jpg" alt="Person taking a morning walk in soft sunlight" onerror="this.remove()"><figcaption>Morning daylight and gentle movement support a steady body clock.</figcaption></figure>
+
+<h3 id="bedroom">7. Set up your bedroom</h3>
+<p>Your bedroom should signal one message: this is where rest happens. A few small changes can help without any expensive purchases.</p>
+<ul><li><strong>Keep it cool.</strong> Many people sleep best in a slightly cool room, often around 16 to 19°C (60 to 67°F).</li><li><strong>Make it dark.</strong> Blackout curtains or a simple eye mask block streetlights and early sun.</li><li><strong>Reduce noise.</strong> Earplugs, a fan or steady background sound can soften sudden noises.</li><li><strong>Check comfort.</strong> A pillow and mattress that suit your body matter more than any brand name.</li><li><strong>Reserve the bed.</strong> Try to avoid working or doing stressful tasks there.</li></ul>
+<figure class="ph"><img src="images/bedroom-wide.jpg" alt="Calm bedroom with dim light and soft bedding" onerror="this.remove()"></figure>
+
+<h3 id="wind">8. Build a wind-down routine</h3>
+<p>A wind-down routine is a short sequence of calm actions you repeat each night. Over time your brain links these steps with sleep. It does not need to be fancy. Here is a sample you can adapt:</p>
+<ol class="timeline">
+<li><b>2 hours before bed:</b> Finish heavy meals and caffeine; dim the main lights.</li>
+<li><b>1 hour before bed:</b> Put screens away or on low; write tomorrow’s to-do list.</li>
+<li><b>30 minutes before bed:</b> Warm shower, stretching or a few pages of a paper book.</li>
+<li><b>At bedtime:</b> Lights low, phone out of reach, a few slow breaths.</li></ol>
+
+<h3 id="mind">9. When your mind won’t switch off</h3>
+<p>Racing thoughts at night are very common. Instead of fighting them, give them somewhere to go. Many people find that writing a worry list earlier in the evening, with one small next step for each item, reduces the urge to think it all over in bed.</p>
+<p>Slow breathing can also help. One simple pattern is to breathe in through the nose for four counts and out slowly for six, repeating for a few minutes. If you are still awake after about 20 minutes, it often helps to get up, do something quiet in dim light and return when drowsy. Staring at the clock tends to increase frustration.</p>
+
+<h3 id="mistakes">10. Common mistakes</h3>
+<ul><li>Making up for lost sleep with very long lie-ins, which can shift your body clock.</li><li>Napping late in the day or for too long.</li><li>Relying too heavily on sleep trackers. Their numbers are estimates and can cause needless worry.</li><li>Expecting instant results. Habits usually take a few weeks to show benefit.</li><li>Using supplements or sleep products without checking whether they suit you.</li></ul>
+
+<h3 id="help">11. When to seek professional help</h3>
+<p>Habits can only do so much. Please consider talking to a doctor if you regularly struggle to fall asleep or stay asleep for several weeks, snore loudly or seem to stop breathing during sleep, feel extremely sleepy in the daytime, or notice poor sleep affecting your mood, safety or work. A professional can look at the whole picture and recommend suitable options.</p>
+
+<h3>Your two-week starter checklist</h3>
+<ul><li>Pick a fixed wake-up time and keep it for 14 days.</li><li>Get outside within an hour of waking.</li><li>Move your last caffeine earlier.</li><li>Dim lights and lower screens one hour before bed.</li><li>Try the 4-in, 6-out breathing pattern for five minutes.</li><li>Note how you feel each morning in a simple notebook.</li></ul>
+<div class="note"><p><strong>Key takeaway:</strong> Better sleep rarely comes from one trick. It usually comes from a handful of steady habits: regular times, daylight, a calm evening and a comfortable bedroom. Start with one change this week and build from there.</p></div>
+</article></div></div></section>
+
+<section id="faq"><div class="wrap"><div class="read">
+<h2>Frequently asked questions</h2>
+<details><summary>Is Moonly giving medical advice?</summary><p>No. Moonly publishes general educational content only. It does not diagnose, treat or prevent any condition. For personal health questions, please consult a qualified professional.</p></details>
+<details><summary>Is it bad to wake up during the night?</summary><p>Brief awakenings are normal as you move between sleep cycles. They usually matter only if you cannot fall back asleep or feel unrefreshed for weeks.</p></details>
+<details><summary>Do I really need eight hours?</summary><p>Needs differ. Seven to nine hours is a common guideline for adults, but how you feel during the day is the best guide.</p></details>
+<details><summary>Do sleep trackers help?</summary><p>They can show general patterns, but their data are estimates. If a tracker makes you anxious, it may be better to stop using it.</p></details>
+<details><summary>Does Moonly sell products?</summary><p>We do not sell products on this site. If we ever mention products or services, we will clearly label any commercial relationship.</p></details>
+<details><summary>Can I suggest a topic?</summary><p>Yes. Email us using the address in the contact section and tell us what you would like us to cover.</p></details>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="read sources">
+<h2>Further reading</h2>
+<p class="lead" style="margin-bottom:14px">Trusted public sources if you want to learn more:</p>
+<ul><li><a href="https://www.cdc.gov/sleep/" rel="noopener" target="_blank">CDC – Sleep and Sleep Disorders</a></li><li><a href="https://www.nhlbi.nih.gov/health/sleep" rel="noopener" target="_blank">NHLBI – Sleep Deprivation and Deficiency</a></li><li><a href="https://www.sleepfoundation.org/" rel="noopener" target="_blank">Sleep Foundation – Guides and Research</a></li></ul>
+</div></div></section>
+
+<section id="about" style="padding-top:0"><div class="wrap"><div class="read">
+<h2>About Moonly</h2>
+<p class="lead">Moonly started with a simple idea: good rest should not be complicated. We write original, plain-language guides on sleep and calm living, drawing on widely available public health information and everyday experience. We aim to be accurate, balanced and honest about what is and is not known, and we update articles when guidance changes.</p>
+</div></div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap"><div class="read">
+<h2>Contact</h2>
+<p class="lead">Questions, corrections or topic ideas? Email us at <a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a>. We aim to reply within a few working days.</p>
+</div></div></section>
+
+<section id="disclaimer" style="padding-top:0"><div class="wrap"><div class="read"><div class="disclaimer">
+<h2>Disclaimer</h2>
+<p>The content on Moonly is provided for general informational and educational purposes only. It is not a substitute for professional medical advice, diagnosis or treatment. Always seek the advice of a doctor or other qualified health professional with any questions about a medical condition, and never ignore professional advice or delay seeking it because of something you read here.</p>
+<p>We try to keep information accurate and up to date, but we make no guarantees about completeness or suitability. Results differ from person to person. Any action you take based on this site is at your own risk.</p>
+<p>This site may include links to third-party websites. We do not control and are not responsible for their content or practices. This site may display advertising, including ads served by third parties such as Google. Advertisements do not represent endorsements by Moonly.</p>
+<p>Please read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a> for more details.</p>
+</div></div></div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="cols">
+<div><h4>Moonly</h4><p>Independent guides on sleep, evening routines and calm living.</p></div>
+<div><h4>Explore</h4><ul><li><a href="#topics">Topics</a></li><li><a href="#guide">Sleep guide</a></li><li><a href="#faq">FAQ</a></li><li><a href="#about">About</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="#disclaimer">Disclaimer</a></li><li><a href="#contact">Contact</a></li></ul></div>
+</div>
+<div class="small">© 2026 Moonly. All rights reserved. Content is for information only and is not medical advice.</div>
+</div></footer>
+</body>
+</html>
